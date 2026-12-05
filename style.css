@@ -1,0 +1,337 @@
+/* RESET & BASIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --font-display: 'Anton', Impact, sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --bg-white: #ffffff;
+    --bg-dark: #0c0c0c;
+    --text-dark: #111111;
+    --text-light: #f5f5f3;
+    --text-muted: #8c8c8c;
+}
+
+html {
+    scroll-behavior: auto;
+    background-color: var(--bg-dark);
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-dark);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   1. HERO SECTIE
+   ========================================= */
+.hero {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    color: var(--text-light);
+    background-color: #000;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.34) 0%,
+        rgba(0, 0, 0, 0.1) 50%,
+        rgba(0, 0, 0, 0.62) 100%
+    );
+    z-index: 2;
+}
+
+.hero-title-block {
+    position: absolute;
+    top: 3.5rem;
+    left: 4rem;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hero-title-block h1 {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 8vw, 8rem);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 0.92;
+    text-transform: uppercase;
+    color: rgba(245, 245, 243, 0.94);
+    margin: 0;
+    padding: 0;
+}
+
+.hero-title-block .subtitle {
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-top: 0.7rem;
+    margin-left: 0.12rem;
+    padding-left: 0;
+    color: rgba(245, 245, 243, 0.88);
+}
+
+.hero-intro {
+    position: absolute;
+    bottom: 3.5rem;
+    right: 4rem;
+    max-width: 430px;
+    z-index: 3;
+}
+
+.hero-intro p {
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.65;
+    letter-spacing: 0.015em;
+    color: rgba(245, 245, 243, 0.92);
+}
+
+/* =========================================
+   2. HORIZONTALE GALERIJ (2-KOLOMS CANVAS)
+   ========================================= */
+.gallery-scroll-container {
+    position: relative;
+    height: 600vh;
+    background-color: var(--bg-white);
+}
+
+.gallery-sticky-viewport {
+    position: sticky;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: var(--bg-white);
+}
+
+.gallery-track {
+    display: flex;
+    height: 100%;
+    width: max-content;
+    will-change: transform;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide {
+    position: relative;
+    height: 100vh;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide-half {
+    width: 50vw;
+    padding: 4rem;
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Foto-2 in een hoek (bovenaan rechts) */
+.slide-corner-top-right {
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 3.5rem;
+}
+
+/* Twee zinnen tekst linksonder in het canvas van foto-2 */
+.slide-note {
+    position: absolute;
+    bottom: 3.5rem;
+    left: 4rem;
+    max-width: 260px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 300;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    color: var(--text-dark);
+}
+
+/* Foto-3 over twee canvassen (2 x 50vw = 100vw) */
+.slide-full {
+    width: 100vw;
+    padding: 0;
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Foto-8 vult het volledige eigen 50vw-canvas */
+.slide-fill-canvas {
+    padding: 0;
+    border-right: none;
+}
+
+.full-bleed-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.art-frame {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.6s ease;
+}
+
+.art-frame img {
+    width: 100%;
+    height: auto;
+    max-height: 84vh;
+    object-fit: contain;
+    display: block;
+}
+
+/* VERSCHILLENDE SCHALING & POSITIES OP HET WITTE CANVAS */
+.size-small {
+    width: 46%;
+}
+
+.size-medium {
+    width: 64%;
+}
+
+.size-pair-large {
+    width: 82%;
+}
+
+.size-xlarge {
+    width: 96%;
+}
+
+.align-top {
+    align-self: flex-start;
+    margin-top: 3.5rem;
+}
+
+/* Fijnafstelling zodat de bovenkant van foto-6 gelijk loopt met foto-5 */
+.align-foto-6 {
+    margin-top: 0rem;
+}
+
+.align-bottom {
+    align-self: flex-end;
+    margin-bottom: 3.5rem;
+}
+
+/* =========================================
+   3. COLOFON (DONKERE SECTIE)
+   ========================================= */
+.colophon {
+    position: relative;
+    width: 100vw;
+    min-height: 100vh;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 4rem;
+    z-index: 5;
+}
+
+.colophon-inner {
+    width: 100%;
+    max-width: 1280px;
+}
+
+.colophon-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding-bottom: 2rem;
+    margin-bottom: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.colophon-header h2 {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.colophon-header span {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.colophon-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3.5rem 2.25rem;
+}
+
+.col-item h3 {
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+}
+
+.col-item p {
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--text-light);
+    overflow-wrap: anywhere;
+}
+
+.col-item a {
+    color: var(--text-light);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.col-item a:hover {
+    border-bottom-color: #ffffff;
+    opacity: 0.75;
+}
+
+.colophon-bottom {
+    margin-top: 6rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
